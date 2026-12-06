@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>من مهندس معاذ إلى قرة عينه</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Cairo & Amiri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        deepBlue: {
+                            950: '#030712',
+                            900: '#0a1733',
+                            800: '#0f2347',
+                            700: '#1e3a8a',
+                        },
+                        cyanNeon: {
+                            300: '#67e8f9',
+                            400: '#22d3ee',
+                            500: '#06b6d4',
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        amiri: ['Amiri', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: radial-gradient(circle at center, #0a192f 0%, #030816 70%, #01040a 100%);
+            overflow: hidden;
+            user-select: none;
+        }
+
+        /* Ambient Glowing Background Orbs */
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            pointer-events: none;
+            animation: floatOrb 12s infinite alternate ease-in-out;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: scale(0.9) translate(0, 0); opacity: 0.4; }
+            50% { transform: scale(1.15) translate(30px, -30px); opacity: 0.75; }
+            100% { transform: scale(0.95) translate(-20px, 20px); opacity: 0.5; }
+        }
+
+        /* Ultra-refined Glassmorphic Card */
+        .glass-card {
+            background: rgba(10, 25, 47, 0.45);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(56, 189, 248, 0.18);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        /* Ultra Glowing Neon Heart */
+        .heart-pulse-container {
+            animation: pulseHeart 1.8s infinite ease-in-out;
+            filter: drop-shadow(0 0 25px rgba(56, 189, 248, 0.75))
+                    drop-shadow(0 0 50px rgba(168, 85, 247, 0.45));
+        }
+
+        @keyframes pulseHeart {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.05); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.03); }
+        }
+
+        /* Shining Border Effect */
+        .glow-border-btn {
+            position: relative;
+            background: linear-gradient(135deg, #0284c7 0%, #2563eb 50%, #7c3aed 100%);
+            box-shadow: 0 0 35px rgba(2, 132, 199, 0.55);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .glow-border-btn:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 0 60px rgba(56, 189, 248, 0.85), 0 0 90px rgba(124, 58, 237, 0.5);
+        }
+
+        /* Glowing Text Utilities */
+        .text-glow-cyan {
+            text-shadow: 0 0 20px rgba(56, 189, 248, 0.9),
+                         0 0 40px rgba(14, 165, 233, 0.6),
+                         0 0 60px rgba(168, 85, 247, 0.4);
+        }
+
+        .text-glow-gold {
+            text-shadow: 0 0 15px rgba(253, 224, 71, 0.85),
+                         0 0 30px rgba(234, 179, 8, 0.5);
+        }
+
+        /* Smooth Screen Animations */
+        .screen {
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .screen-hidden {
+            opacity: 0;
+            transform: scale(0.92) translateY(30px);
+            pointer-events: none;
+        }
+
+        .screen-visible {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            pointer-events: auto;
+        }
+
+        /* Canvas Overlay */
+        #particlesCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Rotating Ring Animation */
+        .rotating-ring {
+            animation: spinRing 25s linear infinite;
+        }
+        @keyframes spinRing {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="w-screen h-screen flex items-center justify-center relative text-white select-none overflow-hidden">
+
+    <!-- Interactive Glowing Particles Canvas -->
+    <canvas id="particlesCanvas"></canvas>
+
+    <!-- Glowing Background Ambient Orbs -->
+    <div class="glow-orb w-[500px] h-[500px] bg-sky-500/20 -top-20 -right-20"></div>
+    <div class="glow-orb w-[600px] h-[600px] bg-indigo-600/15 -bottom-20 -left-20" style="animation-delay: -6s;"></div>
+
+    <!-- ================= 1. INTRO / WELCOME SCREEN ================= -->
+    <div id="welcomeScreen" class="screen screen-visible absolute z-20 w-full max-w-lg px-6 text-center">
+        <div class="glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden flex flex-col items-center border border-sky-400/20">
+            
+            <!-- Sleek Glowing Emblem Header -->
+            <div class="w-20 h-20 mb-8 rounded-full bg-gradient-to-tr from-sky-500/20 to-indigo-500/20 border border-sky-300/40 flex items-center justify-center text-sky-300 shadow-2xl relative">
+                <i class="fa-solid fa-heart text-3xl animate-pulse text-sky-300 drop-shadow-[0_0_15px_#38bdf8]"></i>
+                <div class="absolute inset-0 rounded-full border border-sky-400/30 animate-ping opacity-25"></div>
+            </div>
+
+            <!-- Main Heading Text -->
+            <h1 class="text-2xl sm:text-3xl font-bold text-sky-100 leading-relaxed mb-4">
+                من مهندس معاذ <br>
+                <span class="text-sky-300 font-amiri text-4xl sm:text-5xl font-extrabold text-glow-cyan">إلى قرة عينه</span>
+            </h1>
+
+            <p class="text-sky-200/70 text-sm font-light mb-10 tracking-wide leading-relaxed">
+                عالم مصمم بكل حب وهدوء، ينبض بأجمل المشاعر والأوقات ✨
+            </p>
+
+            <!-- Main "فتح" Button -->
+            <button onclick="openHeartExperience()" class="glow-border-btn w-full py-4 rounded-2xl text-2xl font-black tracking-widest text-white flex items-center justify-center gap-3 cursor-pointer group">
+                <span>فَـتْـح</span>
+                <i class="fa-solid fa-key text-lg group-hover:rotate-45 transition-transform duration-300"></i>
+            </button>
+
+        </div>
+    </div>
+
+    <!-- ================= 2. MAIN GLOWING HEART DISPLAY ================= -->
+    <div id="heartScreen" class="screen screen-hidden absolute inset-0 z-30 flex flex-col items-center justify-between p-6 sm:p-8 overflow-y-auto">
+        
+        <!-- Top Date Badge -->
+        <div class="mt-4 text-center z-20">
+            <div class="inline-flex items-center gap-3 px-6 py-2 rounded-full bg-sky-950/70 border border-amber-400/40 text-amber-300 text-sm sm:text-base font-bold tracking-wider text-glow-gold shadow-2xl backdrop-blur-md">
+                <i class="fa-solid fa-calendar-heart text-amber-400"></i>
+                <span dir="ltr">7 / 11 / 2024</span>
+            </div>
+        </div>
+
+        <!-- Central High-End SVG Glowing Heart Showcase -->
+        <div class="my-auto relative flex flex-col items-center justify-center z-20 py-6">
+            
+            <div class="heart-pulse-container relative w-80 h-80 sm:w-[400px] sm:h-[400px] flex items-center justify-center">
+                
+                <!-- Rotating Decorative Ring -->
+                <svg class="absolute inset-0 w-full h-full rotating-ring opacity-40" viewBox="0 0 400 400">
+                    <circle cx="200" cy="200" r="185" fill="none" stroke="url(#ringGrad)" stroke-width="2" stroke-dasharray="8 12" />
+                    <defs>
+                        <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#38bdf8" />
+                            <stop offset="50%" stop-color="#818cf8" />
+                            <stop offset="100%" stop-color="#c084fc" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+
+                <!-- Glowing SVG Heart Blueprint -->
+                <svg class="absolute inset-0 w-full h-full drop-shadow-[0_0_35px_rgba(56,189,248,0.85)]" viewBox="0 0 300 300">
+                    <defs>
+                        <linearGradient id="heartGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#0284c7" stop-opacity="0.9" />
+                            <stop offset="40%" stop-color="#1e1b4b" stop-opacity="0.85" />
+                            <stop offset="100%" stop-color="#4c1d95" stop-opacity="0.95" />
+                        </linearGradient>
+
+                        <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#38bdf8" />
+                            <stop offset="50%" stop-color="#818cf8" />
+                            <stop offset="100%" stop-color="#f472b6" />
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Heart Shape Filled with Glowing Gradient -->
+                    <path d="M 150 270 C 50 180 10 120 10 70 C 10 30 40 5 80 5 C 110 5 135 25 150 50 C 165 25 190 5 220 5 C 260 5 290 30 290 70 C 290 120 250 180 150 270 Z"
+                          fill="url(#heartGradient)" 
+                          stroke="url(#borderGrad)" 
+                          stroke-width="5" 
+                          stroke-linecap="round"/>
+                </svg>
+
+                <!-- Center Content Inside Heart -->
+                <div class="relative z-20 flex flex-col items-center justify-center text-center px-8">
+                    
+                    <i class="fa-solid fa-crown text-amber-300 text-2xl sm:text-3xl mb-2 text-glow-gold animate-bounce"></i>
+
+                    <!-- Subtitle / Main Title inside -->
+                    <span class="text-sky-200/90 font-light text-xs sm:text-sm tracking-widest mb-1">
+                        من مهندس معاذ إلى قرة عينه
+                    </span>
+
+                    <!-- Hero Name "يثربي" -->
+                    <h2 class="text-4xl sm:text-6xl font-amiri font-bold text-transparent bg-clip-text bg-gradient-to-r from-sky-100 via-sky-300 to-pink-200 text-glow-cyan py-1">
+                        يثربي
+                    </h2>
+
+                    <!-- Romantic Quotation -->
+                    <p class="text-sky-200/80 text-[11px] sm:text-xs font-light mt-2 max-w-[200px] leading-relaxed">
+                        «أنتِ السكن، وأنتِ الوطن، وأنتِ القلب الذي لا ينتهي نبضه» ❤️
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Action Controls -->
+        <div class="mb-4 z-30 flex items-center gap-4">
+            <button onclick="backToWelcome()" class="px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-sky-100 text-xs sm:text-sm transition-all hover:scale-105 flex items-center gap-2 backdrop-blur-md">
+                <i class="fa-solid fa-arrow-right"></i>
+                <span>الرجوع</span>
+            </button>
+            <button onclick="burstHearts(event)" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-sky-500/30 to-purple-500/30 hover:from-sky-500/50 hover:to-purple-500/50 border border-sky-300/40 text-white text-xs sm:text-sm transition-all hover:scale-105 flex items-center gap-2 shadow-xl backdrop-blur-md">
+                <i class="fa-solid fa-wand-magic-sparkles text-sky-300"></i>
+                <span>إمطار القلوب ✨</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Interactive Canvas & Control Scripts -->
+    <script>
+        // BACKGROUND & BURST PARTICLES ENGINE
+        const canvas = document.getElementById('particlesCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        const particles = [];
+        const numParticles = 70;
+
+        class Particle {
+            constructor(x, y, isBurst = false) {
+                this.x = x || Math.random() * width;
+                this.y = y || (isBurst ? y : Math.random() * height);
+                this.isBurst = isBurst;
+                this.type = Math.random() > 0.45 ? 'heart' : 'star';
+                this.size = this.type === 'heart' ? Math.random() * 10 + 6 : Math.random() * 2.5 + 1;
+                this.speedY = isBurst ? (Math.random() - 0.7) * 5.5 : -(Math.random() * 0.7 + 0.2);
+                this.speedX = isBurst ? (Math.random() - 0.5) * 6 : (Math.random() - 0.5) * 0.4;
+                this.opacity = Math.random() * 0.7 + 0.3;
+                this.fadeSpeed = isBurst ? Math.random() * 0.015 + 0.008 : 0;
+                this.color = isBurst 
+                    ? ['#38bdf8', '#c084fc', '#f472b6', '#ffffff', '#7dd3fc'][Math.floor(Math.random() * 5)]
+                    : ['#7dd3fc', '#38bdf8', '#a5b4fc', '#ffffff'][Math.floor(Math.random() * 4)];
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.isBurst) {
+                    this.opacity -= this.fadeSpeed;
+                } else {
+                    if (this.y < -20) {
+                        this.y = height + 20;
+                        this.x = Math.random() * width;
+                    }
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, this.opacity);
+                ctx.fillStyle = this.color;
+                ctx.shadowColor = this.color;
+                ctx.shadowBlur = 10;
+
+                if (this.type === 'heart') {
+                    ctx.translate(this.x, this.y);
+                    ctx.beginPath();
+                    const topCurveHeight = this.size * 0.3;
+                    ctx.moveTo(0, topCurveHeight);
+                    ctx.bezierCurveTo(0, 0, -this.size / 2, 0, -this.size / 2, topCurveHeight);
+                    ctx.bezierCurveTo(-this.size / 2, (this.size + topCurveHeight) / 2, 0, this.size, 0, this.size);
+                    ctx.bezierCurveTo(0, this.size, this.size / 2, (this.size + topCurveHeight) / 2, this.size / 2, topCurveHeight);
+                    ctx.bezierCurveTo(this.size / 2, 0, 0, 0, 0, topCurveHeight);
+                    ctx.closePath();
+                    ctx.fill();
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                ctx.restore();
+            }
+        }
+
+        // Initialize particles
+        for (let i = 0; i < numParticles; i++) {
+            particles.push(new Particle());
+        }
+
+        function renderParticles() {
+            ctx.clearRect(0, 0, width, height);
+            
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].update();
+                particles[i].draw();
+                
+                if (particles[i].isBurst && particles[i].opacity <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+            
+            requestAnimationFrame(renderParticles);
+        }
+        renderParticles();
+
+        function burstHearts(e) {
+            const startX = e ? e.clientX || window.innerWidth / 2 : window.innerWidth / 2;
+            const startY = e ? e.clientY || window.innerHeight / 2 : window.innerHeight / 2;
+
+            for (let i = 0; i < 40; i++) {
+                particles.push(new Particle(startX, startY, true));
+            }
+        }
+
+        // SCREEN TRANSITION LOGIC
+        function openHeartExperience() {
+            const welcomeScreen = document.getElementById('welcomeScreen');
+            const heartScreen = document.getElementById('heartScreen');
+
+            welcomeScreen.classList.remove('screen-visible');
+            welcomeScreen.classList.add('screen-hidden');
+
+            setTimeout(() => {
+                heartScreen.classList.remove('screen-hidden');
+                heartScreen.classList.add('screen-visible');
+                burstHearts();
+            }, 450);
+        }
+
+        function backToWelcome() {
+            const welcomeScreen = document.getElementById('welcomeScreen');
+            const heartScreen = document.getElementById('heartScreen');
+
+            heartScreen.classList.remove('screen-visible');
+            heartScreen.classList.add('screen-hidden');
+
+            setTimeout(() => {
+                welcomeScreen.classList.remove('screen-hidden');
+                welcomeScreen.classList.add('screen-visible');
+            }, 450);
+        }
+    </script>
+</body>
+</html>
